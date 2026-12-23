@@ -370,22 +370,25 @@ footer li a{display:block;padding-block:8px}
     }
   }
 
-  // JUNTO photos: swipe or drag the strip, or use the dots.
+  // JUNTO photos: change every 2 seconds in a loop; swipe, drag or use the dots any time.
   for(const p of document.querySelectorAll('[data-slides]')){
     const im=[...p.querySelectorAll('img')],bt=[...p.querySelectorAll('.dots button')];let i=0,x0=0,y0=0,t0=0,dx=0,id=null,held=false;
     p.classList.add('live');
-    const lay=()=>{im.forEach((m,k)=>m.style.transform=`translateX(calc(${(k-i)*100}% + ${dx}px))`);bt.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
-    const to=n=>{i=Math.max(0,Math.min(im.length-1,n));dx=0;lay()};to(0);
-    bt.forEach((b,k)=>b.addEventListener('click',()=>to(k)));
-    p.querySelector('.dots').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();to(i+d);bt[i].focus()}});
+    const n=im.length,was=im.map((m,k)=>k);let next=0,vis=false;const hold=ms=>next=performance.now()+ms;
+    const lay=()=>{im.forEach((m,k)=>{const o=(k-i+n+1)%n-1;m.style.transition=Math.abs(o-was[k])>1?'none':'';was[k]=o;m.style.transform=`translateX(calc(${o*100}% + ${dx}px))`});bt.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+    const to=k=>{i=(k+n)%n;dx=0;lay()};to(0);
+    new IntersectionObserver(([x])=>{vis=x.isIntersecting;if(vis){for(const m of im)m.loading='eager';hold(2000)}},{threshold:.35}).observe(p);
+    if(!calm)setInterval(()=>{if(vis&&id===null&&!document.hidden&&performance.now()>=next){hold(2000);to(i+1)}},100);
+    bt.forEach((b,k)=>b.addEventListener('click',()=>{hold(5000);to(k)}));
+    p.querySelector('.dots').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();hold(5000);to(i+d);bt[i].focus()}});
     p.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('.dots'))return;id=e.pointerId;x0=e.clientX;y0=e.clientY;t0=e.timeStamp;held=false;for(const m of im)m.loading='eager'});
     p.addEventListener('pointermove',e=>{
       if(e.pointerId!==id)return;let d=e.clientX-x0;
       if(!held){if(Math.abs(d)<8||Math.abs(d)<Math.abs(e.clientY-y0))return;held=true;p.classList.add('drag');p.setPointerCapture(id)}
-      if((d>0&&!i)||(d<0&&i===im.length-1))d*=.25;dx=d;lay();
+      dx=d;lay();
     });
     const end=e=>{
-      if(e.pointerId!==id)return;id=null;if(!held)return;held=false;p.classList.remove('drag');im[0].offsetWidth;
+      if(e.pointerId!==id)return;id=null;hold(5000);if(!held)return;held=false;p.classList.remove('drag');im[0].offsetWidth;
       const go=e.type==='pointerup'&&(Math.abs(dx)>p.clientWidth*.18||(Math.abs(dx)>24&&Math.abs(dx)/(e.timeStamp-t0)>.35));to(go?i-Math.sign(dx):i);
     };
     p.addEventListener('pointerup',end);p.addEventListener('pointercancel',end);
