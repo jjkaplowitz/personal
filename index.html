@@ -31,6 +31,8 @@ img,video,canvas{display:block}
 .soft{color:var(--soft)}
 .u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .u:hover{text-decoration-thickness:2px}
+/* Christmas snow: remove this line, the canvas and the snow script to take it down. */
+.snow{position:fixed;inset:0 auto auto 0;width:100%;height:100vh;height:100lvh;z-index:30;pointer-events:none}
 body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:url(grain.png)}
 /* Wipe between Work and Bio */
 .js .view{display:none}.js .view.on{display:block}
@@ -740,6 +742,30 @@ if(show>0){const a=dist[src][i],y=calm?0:Math.cos(a*26-T*2.6),c=(y>0?y*y*y:0)*Ma
   mark();for(const k in views)views[k].classList.toggle('on',k===now);
   drawCrowd();
 }
+</script>
+<canvas class="snow" aria-hidden="true"></canvas>
+<script>
+// Christmas snow. Falls in front of both pages, sways in a slow wind and slides with the scroll, near flakes more than far ones.
+(()=>{
+  const c=document.querySelector('.snow'),g=c.getContext('2d');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){c.remove();return}
+  // One soft white flake with a cool shadow under it, so it shows on the black sections and the light ones.
+  const s=document.createElement('canvas');s.width=s.height=64;
+  {const x=s.getContext('2d'),blob=(y,r,rgb,a)=>{const d=x.createRadialGradient(32,y,0,32,y,r);for(const[k,v]of[[0,1],[.35,.92],[.6,.5],[.82,.12],[1,0]])d.addColorStop(k,`rgba(${rgb},${v*a})`);x.fillStyle=d;x.fillRect(0,0,64,64)};
+    blob(37,27,'70,98,134',.62);blob(29,22,'255,255,255',1)}
+  let W=0,H=0,F=[],last=0,sy=scrollY;
+  const size=()=>{const w=c.clientWidth,h=c.clientHeight,q=Math.min(2,devicePixelRatio||1);if(w===W&&h===H)return;W=w;H=h;c.width=w*q;c.height=h*q;g.setTransform(q,0,0,q,0,0);
+    const n=Math.round(Math.min(260,Math.max(90,w*h/5000)));
+    F=Array.from({length:n},()=>{const z=Math.random()**2.2;return{x:Math.random()*w,y:Math.random()*h,z,r:2.4+z*6.4,v:26+z*62,p:Math.random()*6.3,w:.4+Math.random()*.7,a:.45+z*.45}}).sort((a,b)=>a.z-b.z)};
+  const fall=ms=>{requestAnimationFrame(fall);const dt=Math.min(.05,(ms-last)/1000);last=ms;const T=ms/1000,ds=Math.max(-90,Math.min(90,scrollY-sy));sy=scrollY;
+    const wind=Math.sin(T*.13)*13+Math.sin(T*.31+2)*7;
+    g.clearRect(0,0,W,H);
+    for(const f of F){f.y+=f.v*dt-ds*(.08+f.z*.3);f.x+=(wind*(.4+f.z)+Math.sin(T*f.w+f.p)*11)*dt;
+      if(f.y>H+10){f.y-=H+20;f.x=Math.random()*W}else if(f.y<-10)f.y+=H+20;
+      if(f.x>W+10)f.x-=W+20;else if(f.x<-10)f.x+=W+20;
+      g.globalAlpha=f.a;g.drawImage(s,f.x-f.r,f.y-f.r,f.r*2,f.r*2)}};
+  size();addEventListener('resize',size);requestAnimationFrame(fall);
+})();
 </script>
 </body>
 </html>
