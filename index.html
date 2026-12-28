@@ -59,15 +59,9 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;bac
 .front .b{bottom:calc(var(--foot) + .19em);z-index:3;color:#f2f2f0;mix-blend-mode:difference}
 .front .a{bottom:calc(var(--foot) + 1.17em);z-index:1}
 .front{--foot:clamp(96px,14vh,128px)}
-.front img{position:absolute;z-index:2;left:58%;top:1.5%;height:133%;width:auto;max-width:none;transform:translateX(calc(-50% + var(--x,0px)));opacity:0;transition:transform .6s var(--ease),opacity .45s ease}
+.front img{position:absolute;z-index:2;left:58%;top:7.5%;height:128%;width:auto;max-width:none;transform:translateX(calc(-50% + var(--x,0px)));opacity:0;transition:transform .6s var(--ease),opacity .45s ease}
 .front img.on{opacity:1}
-.front img.navy{height:119%;top:7.5%}
-.bubble{--h:133svh;position:absolute;z-index:4;left:calc(58% + var(--h)*.0175);top:38.9%;width:min(36svh,36vw);transform:translate(var(--x,0px),-100%);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .6s var(--ease)}
-.front img.on:not(.navy)~.bubble{opacity:1}
-.bubble svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:2% 97%;animation:bubble .55s cubic-bezier(.2,1.5,.4,1) 1.3s backwards}
-.bubble text{font:800 62px "Inter Tight",sans-serif;letter-spacing:-.03em;text-anchor:middle;fill:#000}
-@keyframes bubble{from{transform:scale(0)}}
-@media(prefers-reduced-motion:reduce){.bubble svg{animation:none}}
+.front img.navy{height:119%}
 .front{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
 .front.drag{cursor:grabbing}.front.drag img{transition:none}
 .dots{position:absolute;z-index:4;left:calc(var(--pad) - 14px);bottom:calc(var(--foot) - 8px);display:flex}
@@ -85,19 +79,18 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;bac
 .mask{display:block;overflow:hidden;padding:.1em .1em .24em .05em;margin:-.1em -.1em -.24em -.05em}
 .js.ran .rise{animation:none}
 @keyframes rise{from{transform:translateY(115%)}}
-@media(max-width:760px){.front{--f:min(23.6vw,30vh);--foot:124px}.fields span{display:block}.front .a{z-index:3;color:#f2f2f0;mix-blend-mode:difference}.front img{left:56%;top:5.5%;height:108%}.front img.navy{height:92%;top:9%}.bubble{--h:108svh;left:calc(56% + var(--h)*.0175);top:35.9%}#bio .front::after{height:136px}.dots{bottom:calc(var(--foot) - 46px)}.foot p{font-size:16px!important}}
+@media(max-width:760px){.front{--f:min(23.6vw,30vh);--foot:124px}.fields span{display:block}.front .a{z-index:3;color:#f2f2f0;mix-blend-mode:difference}.front img{left:56%;top:9%;height:100%}.front img.navy{height:92%}#bio .front::after{height:136px}.dots{bottom:calc(var(--foot) - 46px)}.foot p{font-size:16px!important}}
 @media(max-width:350px){.foot{gap:10px}.foot p{font-size:14px!important}}
-@media(max-width:760px) and (max-aspect-ratio:1/2){.front img{height:100%;top:6.5%}.front img.navy{height:90%;top:10%}.bubble{--h:100svh;top:34.6%}}
+@media(max-width:760px) and (max-aspect-ratio:1/2){.front img{height:92%;top:10%}.front img.navy{height:90%}}
 </style>
 
 <div class="view on" id="work">
   <header class="front">
     <h1 aria-label="Josh Kaplowitz"><span class="a" aria-hidden="true"><span class="mask"><span class="rise">josh</span></span></span><span class="b" aria-hidden="true"><span class="mask"><span class="rise">kaplowitz</span></span></span></h1>
-    <img class="on" src="josh-clown.webp" width="1140" height="2275" draggable="false" alt="Josh Kaplowitz in a dark suit and open white shirt, hands in his pockets, wearing a red clown nose and a silver 2027 party hat">
+    <img class="on" src="josh.webp" width="1140" height="2035" draggable="false" alt="Josh Kaplowitz in a dark suit and open white shirt, hands in his pockets">
     <img class="navy" src="josh-navy.webp" width="1340" height="2504" draggable="false" alt="Josh Kaplowitz in Navy dress blues with gold submarine officer’s insignia, looking to the side, white cap in hand">
     <div class="dots" role="group" aria-label="Choose photo"><button type="button" aria-label="Photo in a suit"></button><button type="button" aria-label="Photo in uniform"></button></div>
-    <div class="bubble" role="img" aria-label="Speech bubble: Hello Paige!"><svg viewBox="0 0 320 214" aria-hidden="true"><path d="M178 6C262 6 314 42 314 90s-52 84-136 84c-22 0-43-3-61-8C92 186 52 203 8 207c26-15 44-34 51-59C44 132 40 112 40 90 40 42 94 6 178 6Z" fill="#fff" stroke="#000" stroke-width="7" stroke-linejoin="round"/><text x="178" y="82">Hello</text><text x="178" y="142">Paige!</text></svg></div>
-    <script>{const r=document.documentElement;r.dataset.p??=0;const f=document.currentScript.parentNode;f.querySelectorAll('img').forEach((x,k)=>x.classList.toggle('on',k===+r.dataset.p));f.querySelectorAll('.dots button').forEach((x,k)=>x.setAttribute('aria-pressed',k===+r.dataset.p))}</script>
+    <script>{const r=document.documentElement;r.dataset.p??=Math.random()<.5?0:1;const f=document.currentScript.parentNode;f.querySelectorAll('img').forEach((x,k)=>x.classList.toggle('on',k===+r.dataset.p));f.querySelectorAll('.dots button').forEach((x,k)=>x.setAttribute('aria-pressed',k===+r.dataset.p))}</script>
     
     <div class="foot pad"><p>Nuclear Submarine Officer<br>Patriot | Builder</p><p class="fields"><span>Nuclear.</span> <span>Super Intelligence.</span> <span>Events.</span> <span>Robotics.</span></p></div>
   </header>
@@ -250,11 +243,10 @@ body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;bac
 <div class="view" id="bio">
   <header class="front">
     <p aria-hidden="true"><span class="a"><span class="mask">josh</span></span><span class="b"><span class="mask">kaplowitz</span></span></p>
-    <img class="on" src="josh-clown.webp" width="1140" height="2275" draggable="false" alt="Josh Kaplowitz in a dark suit and open white shirt, wearing a red clown nose and a silver 2027 party hat">
+    <img class="on" src="josh.webp" width="1140" height="2035" draggable="false" alt="Josh Kaplowitz in a dark suit and open white shirt">
     <img class="navy" src="josh-navy.webp" width="1340" height="2504" draggable="false" alt="Josh Kaplowitz in Navy dress blues, white cap in hand">
     <div class="dots" role="group" aria-label="Choose photo"><button type="button" aria-label="Photo in a suit"></button><button type="button" aria-label="Photo in uniform"></button></div>
-    <div class="bubble" role="img" aria-label="Speech bubble: Hello Paige!"><svg viewBox="0 0 320 214" aria-hidden="true"><path d="M178 6C262 6 314 42 314 90s-52 84-136 84c-22 0-43-3-61-8C92 186 52 203 8 207c26-15 44-34 51-59C44 132 40 112 40 90 40 42 94 6 178 6Z" fill="#fff" stroke="#000" stroke-width="7" stroke-linejoin="round"/><text x="178" y="82">Hello</text><text x="178" y="142">Paige!</text></svg></div>
-    <script>{const r=document.documentElement;r.dataset.p??=0;const f=document.currentScript.parentNode;f.querySelectorAll('img').forEach((x,k)=>x.classList.toggle('on',k===+r.dataset.p));f.querySelectorAll('.dots button').forEach((x,k)=>x.setAttribute('aria-pressed',k===+r.dataset.p))}</script>
+    <script>{const r=document.documentElement;r.dataset.p??=Math.random()<.5?0:1;const f=document.currentScript.parentNode;f.querySelectorAll('img').forEach((x,k)=>x.classList.toggle('on',k===+r.dataset.p));f.querySelectorAll('.dots button').forEach((x,k)=>x.setAttribute('aria-pressed',k===+r.dataset.p))}</script>
     <div class="foot pad"><p>Garbage truck<br>to nuclear reactor</p><p>Navy since 2015.<br>On my own in 2027.</p></div>
   </header>
 
@@ -346,7 +338,7 @@ footer li a{display:block;padding-block:8px}
     const sets=[...document.querySelectorAll('.front')].map(f=>({f,im:[...f.querySelectorAll('img')],bt:[...f.querySelectorAll('.dots button')]}));
     let i=+root.dataset.p;
     // One automatic switch, 5 seconds after load, unless the visitor has already touched the photo.
-    const once=0; // party photo stays put; normally flips once after 5 s
+    const once=setTimeout(()=>views[now].flip(),5000);
     for(const{f,im,bt}of sets){
     let x0=0,y0=0,t0=0,dx=0,id=null,held=false;
     const clear=()=>im.forEach(m=>{m.style.removeProperty('--x');m.style.opacity=''});
